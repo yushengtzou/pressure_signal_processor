@@ -1,0 +1,117 @@
+# IP manifest — single source of truth for lint / sim / synth.
+# order = development order from the project plan (docs/architecture.md §IP roadmap).
+# status: stub | spec | rtl | verified | signed_off
+
+[uart_tx]
+category = "interface"
+tier = 1
+order = 1
+top = "uart_tx"
+sources = ["rtl/interface/uart_tx.sv"]
+status = "rtl"
+acceptance = "PC receives bytes sent by the FPGA at the configured baud rate"
+
+[sync_fifo]
+category = "memory"
+tier = 1
+order = 2
+top = "sync_fifo"
+sources = ["rtl/memory/sync_fifo.sv"]
+status = "rtl"
+acceptance = "No data loss / duplication under random push/pop, full & empty correct"
+
+[fir_filter]
+category = "dsp"
+tier = 1
+order = 3
+top = "fir_filter"
+sources = ["rtl/dsp/fir_filter.sv"]
+status = "stub"
+acceptance = "Bit-exact vs Python golden model for PARALLEL = 1 / 4 / 8 / 32"
+
+[biquad_iir]
+category = "dsp"
+tier = 1
+order = 3
+top = "biquad_iir"
+sources = ["rtl/dsp/biquad_iir.sv"]
+status = "stub"
+acceptance = "Bit-exact vs golden model; stable for step / impulse / full-scale inputs"
+
+[rms_engine]
+category = "dsp"
+tier = 1
+order = 4
+top = "rms_engine"
+sources = ["rtl/dsp/rms_engine.sv"]
+status = "stub"
+acceptance = "Fixed-point error within spec bound vs float reference"
+
+[derivative]
+category = "dsp"
+tier = 1
+order = 5
+top = "derivative"
+sources = ["rtl/dsp/derivative.sv"]
+status = "stub"
+acceptance = "Correct at boundaries: first sample after reset, full-scale steps, saturation"
+
+[contact_detector]
+category = "processing"
+tier = 1
+order = 6
+top = "contact_detector"
+sources = ["rtl/processing/contact_detector.sv"]
+status = "stub"
+acceptance = "CONTACT_ON / CONTACT_OFF events match golden model on recorded & synthetic traces"
+
+[spi_master]
+category = "interface"
+tier = 2
+order = 7
+top = "spi_master"
+sources = ["rtl/interface/spi_master.sv"]
+status = "stub"
+acceptance = "Communicates with MAX11125 behavioral model (tb/bfm/max11125_model.py)"
+
+[sensor_acquisition]
+category = "processing"
+tier = 1
+order = 8
+top = "sensor_acquisition"
+sources = ["rtl/processing/sensor_acquisition.sv"]
+status = "stub"
+acceptance = "Round-robin multi-channel samples tagged with correct channel id, no drops"
+
+[uart_rx]
+category = "interface"
+tier = 2
+order = 10
+top = "uart_rx"
+sources = ["rtl/interface/uart_rx.sv"]
+status = "stub"
+acceptance = "Receives bytes with ±2% baud error; framing error detected"
+
+[packet_formatter]
+category = "interface"
+tier = 2
+order = 10
+top = "packet_formatter"
+sources = ["rtl/interface/packet_formatter.sv"]
+status = "stub"
+acceptance = "Packets decode correctly in host/python_monitor/packet.py"
+
+# Full chip. Synthesized with `make bit`, not `make synth`.
+[top_ulx3s]
+category = "top"
+tier = 0
+order = 9
+top = "top_ulx3s"
+sources = ["rtl/common/por.sv", 
+        "rtl/common/sync_2ff.sv",
+        "rtl/top/top_ulx3s.sv",
+        "rtl/interface/uart_tx.sv",
+        "rtl/memory/sync_fifo.sv",
+    ]
+status = "rtl"
+acceptance = "Whole pipeline runs on ULX3S; Phase-0: LED heartbeat proves the toolchain"

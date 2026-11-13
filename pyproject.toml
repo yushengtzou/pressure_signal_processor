@@ -1,0 +1,18 @@
+[project]
+name = "pressure-signal-processor"
+version = "0.1.0"
+description = "FPGA Robotics Sensor Processing Accelerator (ULX3S ECP5-12F)"
+requires-python = ">=3.11"
+dependencies = [
+    "cocotb>=2.0",
+    "pytest>=8",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "pyserial>=3.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tb", "models"]
+python_files = ["test_*.py"]
+addopts = "-ra"

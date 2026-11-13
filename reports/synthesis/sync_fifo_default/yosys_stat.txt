@@ -1,0 +1,20 @@
+
+4. Printing statistics.
+
+=== sync_fifo ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       78 wires
+      120 wire bits
+       78 public wires
+      120 public wire bits
+        8 ports
+       22 port bits
+       80 cells
+        9   L6MUX21
+       43   LUT4
+       15   PFUMX
+        2   TRELLIS_DPR16X4
+       11   TRELLIS_FF
+

@@ -1,0 +1,22 @@
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source rd_ptr_TRELLIS_FF_Q.Q
+Info:    routing  0.63  1.15 Net rd_ptr[0] (4,4) -> (4,4)
+Info:                          Sink rd_ptr_TRELLIS_FF_Q_2_DI_LUT4_Z_D_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /Users/yusheng/Desktop/pressure_signal_processor/rtl/memory/sync_fifo.sv:30.22-30.28
+Info:      logic  0.24  1.39 Source rd_ptr_TRELLIS_FF_Q_2_DI_LUT4_Z_D_LUT4_Z.F
+Info:    routing  1.04  2.43 Net rd_ptr_TRELLIS_FF_Q_2_DI_LUT4_Z_D[5] (4,4) -> (2,3)
+Info:                          Sink mem.0.1_RAD_2_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  2.68 Source mem.0.1_RAD_2_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  2.68 Net mem.0.1_RAD_2_TRELLIS_FF_Q_DI_L6MUX21_Z_D1 (2,3) -> (2,3)
+Info:                          Sink mem.0.1_RAD_2_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  2.92 Source mem.0.1_RAD_2_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.37  3.29 Net mem.0.1_RAD_2_TRELLIS_FF_Q_DI (2,3) -> (2,3)
+Info:                          Sink mem.0.1_RAD_2_TRELLIS_FF_Q.M
+Info:      setup  0.00  3.29 Source mem.0.1_RAD_2_TRELLIS_FF_Q.M
+Info: 1.26 ns logic, 2.04 ns routing

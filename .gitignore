@@ -1,0 +1,10 @@
+build/
+sim_build/
+results.xml
+*.fst
+*.vcd
+__pycache__/
+.pytest_cache/
+.venv/
+*.egg-info/
+.DS_Store
