@@ -1,0 +1,20 @@
+
+4. Printing statistics.
+
+=== spi_master ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       87 wires
+      180 wire bits
+       87 public wires
+      180 public wire bits
+       11 ports
+       41 port bits
+      133 cells
+        3   CCU2C
+        3   L6MUX21
+       57   LUT4
+        7   PFUMX
+       63   TRELLIS_FF
+

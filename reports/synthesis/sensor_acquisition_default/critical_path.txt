@@ -1,0 +1,17 @@
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source state_TRELLIS_FF_Q_1.Q
+Info:    routing  1.12  1.65 Net frame_TRELLIS_FF_Q_CE_L6MUX21_Z_SD[2] (4,2) -> (3,3)
+Info:                          Sink chid_err_TRELLIS_FF_Q_CE_L6MUX21_Z_SD_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  1.88 Source chid_err_TRELLIS_FF_Q_CE_L6MUX21_Z_SD_LUT4_Z.F
+Info:    routing  0.43  2.31 Net chid_err_TRELLIS_FF_Q_CE_L6MUX21_Z_SD[5] (3,3) -> (2,3)
+Info:                          Sink chid_err_TRELLIS_FF_Q_CE_L6MUX21_Z_SD_LUT4_D.D
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  2.55 Source chid_err_TRELLIS_FF_Q_CE_L6MUX21_Z_SD_LUT4_D.F
+Info:    routing  0.77  3.32 Net chid_err_TRELLIS_FF_Q_CE_L6MUX21_Z_SD_LUT4_D_Z (2,3) -> (2,2)
+Info:                          Sink m_data_TRELLIS_FF_Q_3.CE
+Info:      setup  0.00  3.32 Source m_data_TRELLIS_FF_Q_3.CE
+Info: 1.00 ns logic, 2.32 ns routing

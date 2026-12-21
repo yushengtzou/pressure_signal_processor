@@ -1,0 +1,20 @@
+
+4. Printing statistics.
+
+=== dsp_sequencer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      239 wires
+      709 wire bits
+      239 public wires
+      709 public wire bits
+       62 ports
+      269 port bits
+      307 cells
+        9   CCU2C
+        2   L6MUX21
+      125   LUT4
+       32   PFUMX
+      139   TRELLIS_FF
+

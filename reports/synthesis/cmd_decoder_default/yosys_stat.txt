@@ -1,0 +1,20 @@
+
+4. Printing statistics.
+
+=== cmd_decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      116 wires
+      229 wire bits
+      116 public wires
+      229 public wire bits
+       12 ports
+       62 port bits
+      176 cells
+        7   CCU2C
+        7   L6MUX21
+       63   LUT4
+       20   PFUMX
+       79   TRELLIS_FF
+

@@ -1,0 +1,21 @@
+
+4. Printing statistics.
+
+=== derivative ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       64 wires
+       91 wire bits
+       64 public wires
+       91 public wire bits
+       10 ports
+       35 port bits
+       50 cells
+        7   CCU2C
+        3   L6MUX21
+       14   LUT4
+        4   PFUMX
+        3   TRELLIS_DPR16X4
+       19   TRELLIS_FF
+

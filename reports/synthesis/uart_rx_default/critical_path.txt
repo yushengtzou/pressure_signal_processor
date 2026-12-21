@@ -1,0 +1,27 @@
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source cnt_TRELLIS_FF_Q_4.Q
+Info:    routing  0.92  1.45 Net cnt[3] (5,2) -> (5,3)
+Info:                          Sink votes_LUT4_C_Z_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /Users/yusheng/Desktop/pressure_signal_processor/rtl/interface/uart_rx.sv:32.20-32.23
+Info:      logic  0.24  1.68 Source votes_LUT4_C_Z_LUT4_Z.F
+Info:    routing  0.71  2.39 Net bitn_TRELLIS_FF_Q_CE_LUT4_Z_A[3] (5,3) -> (3,3)
+Info:                          Sink state_TRELLIS_FF_Q_2_DI_L6MUX21_Z_SD_PFUMX_Z_ALUT_LUT4_Z.A
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  2.63 Source state_TRELLIS_FF_Q_2_DI_L6MUX21_Z_SD_PFUMX_Z_ALUT_LUT4_Z.F
+Info:    routing  0.00  2.63 Net state_TRELLIS_FF_Q_2_DI_L6MUX21_Z_SD_PFUMX_Z_ALUT (3,3) -> (3,3)
+Info:                          Sink state_TRELLIS_FF_Q_2_DI_L6MUX21_Z_SD_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:133.22-133.24
+Info:      logic  0.17  2.80 Source state_TRELLIS_FF_Q_2_DI_L6MUX21_Z_SD_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.46  3.26 Net state_TRELLIS_FF_Q_2_DI_L6MUX21_Z_SD[5] (3,3) -> (3,3)
+Info:                          Sink state_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  3.51 Source state_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.62  4.13 Net state_TRELLIS_FF_Q_2_DI (3,3) -> (2,3)
+Info:                          Sink state_TRELLIS_FF_Q_2.M
+Info:      setup  0.00  4.13 Source state_TRELLIS_FF_Q_2.M
+Info: 1.42 ns logic, 2.71 ns routing

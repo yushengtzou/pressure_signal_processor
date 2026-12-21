@@ -1,0 +1,19 @@
+
+4. Printing statistics.
+
+=== packet_formatter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      320 wires
+      609 wire bits
+      320 public wires
+      609 public wire bits
+       15 ports
+       93 port bits
+      441 cells
+       41   L6MUX21
+      226   LUT4
+       82   PFUMX
+       92   TRELLIS_FF
+

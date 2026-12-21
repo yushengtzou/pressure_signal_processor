@@ -1,0 +1,42 @@
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source idx_TRELLIS_FF_Q_1.Q
+Info:    routing  1.16  1.68 Net idx[1] (5,4) -> (7,6)
+Info:                          Sink ch_q_LUT4_A_Z_LUT4_Z_1_D_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /Users/yusheng/Desktop/pressure_signal_processor/rtl/interface/packet_formatter.sv:37.18-37.21
+Info:      logic  0.24  1.92 Source ch_q_LUT4_A_Z_LUT4_Z_1_D_LUT4_Z.F
+Info:    routing  1.00  2.92 Net ch_q_LUT4_A_Z_LUT4_Z_1_D[3] (7,6) -> (4,7)
+Info:                          Sink ch_q_LUT4_A_Z_LUT4_Z_1_D_LUT4_D_1.D
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  3.16 Source ch_q_LUT4_A_Z_LUT4_Z_1_D_LUT4_D_1.F
+Info:    routing  0.72  3.87 Net ch_q_LUT4_A_Z_LUT4_Z_1_D_LUT4_D_1_Z[4] (4,7) -> (4,6)
+Info:                          Sink ch_q_LUT4_A_Z_LUT4_Z_1_D_LUT4_D_1_Z_LUT4_D.M
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  4.13 Source ch_q_LUT4_A_Z_LUT4_Z_1_D_LUT4_D_1_Z_LUT4_D.OFX
+Info:    routing  0.62  4.75 Net ch_q_LUT4_A_Z_LUT4_Z_1_D_LUT4_D_1_Z_LUT4_D_Z_PFUMX_BLUT_Z[4] (4,6) -> (3,6)
+Info:                          Sink ch_q_LUT4_A_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  5.01 Source ch_q_LUT4_A_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  5.01 Net ch_q_LUT4_A_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D1 (3,6) -> (3,6)
+Info:                          Sink ch_q_LUT4_A_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:157.54-157.56
+Info:      logic  0.24  5.25 Source ch_q_LUT4_A_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  5.25 Net ch_q_LUT4_A_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0 (3,6) -> (3,6)
+Info:                          Sink ch_q_LUT4_A_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:157.66-157.68
+Info:      logic  0.24  5.49 Source ch_q_LUT4_A_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.62  6.11 Net ch_q_LUT4_A_Z_LUT4_D_Z_PFUMX_ALUT_Z[5] (3,6) -> (4,6)
+Info:                          Sink crc_q_TRELLIS_FF_Q_3_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  6.36 Source crc_q_TRELLIS_FF_Q_3_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.63  6.99 Net crc_q_TRELLIS_FF_Q_3_DI (4,6) -> (4,7)
+Info:                          Sink crc_q_TRELLIS_FF_Q_3.M
+Info:      setup  0.00  6.99 Source crc_q_TRELLIS_FF_Q_3.M
+Info: 2.25 ns logic, 4.75 ns routing

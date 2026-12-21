@@ -1,0 +1,19 @@
+
+4. Printing statistics.
+
+=== sensor_acquisition ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       68 wires
+      131 wire bits
+       68 public wires
+      131 public wire bits
+       14 ports
+       56 port bits
+       79 cells
+        7   L6MUX21
+       39   LUT4
+       12   PFUMX
+       21   TRELLIS_FF
+

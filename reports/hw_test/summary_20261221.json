@@ -1,0 +1,214 @@
+[
+  {
+    "src": "adc",
+    "cfg": {
+      "on_th": 2400,
+      "off_th": 1600,
+      "rise_th": 64,
+      "debounce": 3
+    },
+    "bytes": 137450,
+    "packets": 9163,
+    "crc_errors": 0,
+    "fail": [],
+    "ch2_packets": 3010,
+    "ch2_raw": {
+      "min": 15,
+      "max": 38,
+      "mean": 25.9,
+      "stdev": 4.76
+    },
+    "ch0_packets": 3010,
+    "ch0_raw": {
+      "min": 6,
+      "max": 120,
+      "mean": 60.2,
+      "stdev": 39.5
+    },
+    "ch1_packets": 3010,
+    "ch1_raw": {
+      "min": 6,
+      "max": 71,
+      "mean": 35.6,
+      "stdev": 15.59
+    },
+    "rate_per_ch_hz": 1003.3,
+    "mismatches": {},
+    "events": {}
+  },
+  {
+    "src": "pattern",
+    "cfg": {
+      "on_th": 2400,
+      "off_th": 1600,
+      "rise_th": 64,
+      "debounce": 3
+    },
+    "bytes": 146035,
+    "packets": 9735,
+    "crc_errors": 0,
+    "fail": [],
+    "ch0_packets": 3008,
+    "ch0_raw": {
+      "min": 500,
+      "max": 3500,
+      "mean": 1968.1,
+      "stdev": 1499.66
+    },
+    "ch1_packets": 3008,
+    "ch1_raw": {
+      "min": 0,
+      "max": 4088,
+      "mean": 2082.1,
+      "stdev": 1165.16
+    },
+    "ch2_packets": 3008,
+    "ch2_raw": {
+      "min": 968,
+      "max": 3031,
+      "mean": 1978.0,
+      "stdev": 999.5
+    },
+    "rate_per_ch_hz": 1002.7,
+    "mismatches": {},
+    "events": {
+      "ch0_rise": 12,
+      "ch0_on": 12,
+      "ch0_off": 11,
+      "ch1_on": 3,
+      "ch1_off": 3,
+      "ch2_rise": 6,
+      "ch2_on": 6,
+      "ch2_off": 5
+    }
+  },
+  {
+    "src": "pattern",
+    "cfg": {
+      "on_th": 2000,
+      "off_th": 1200,
+      "rise_th": 20,
+      "debounce": 1
+    },
+    "bytes": 146490,
+    "packets": 9766,
+    "crc_errors": 0,
+    "fail": [],
+    "ch2_packets": 3008,
+    "ch2_raw": {
+      "min": 968,
+      "max": 3031,
+      "mean": 1978.0,
+      "stdev": 999.5
+    },
+    "ch0_packets": 3008,
+    "ch0_raw": {
+      "min": 500,
+      "max": 3500,
+      "mean": 1968.1,
+      "stdev": 1499.66
+    },
+    "ch1_packets": 3008,
+    "ch1_raw": {
+      "min": 0,
+      "max": 4088,
+      "mean": 2082.1,
+      "stdev": 1165.16
+    },
+    "rate_per_ch_hz": 1002.7,
+    "mismatches": {},
+    "events": {
+      "ch2_on": 7,
+      "ch2_off": 6,
+      "ch2_rise": 6,
+      "ch0_on": 13,
+      "ch0_off": 12,
+      "ch0_rise": 12,
+      "ch1_on": 4,
+      "ch1_off": 4
+    }
+  },
+  {
+    "src": "pattern",
+    "cfg": {
+      "on_th": 2400,
+      "off_th": 1600,
+      "rise_th": 64,
+      "debounce": 8
+    },
+    "bytes": 146346,
+    "packets": 9756,
+    "crc_errors": 0,
+    "fail": [],
+    "ch2_packets": 3007,
+    "ch2_raw": {
+      "min": 968,
+      "max": 3031,
+      "mean": 1977.7,
+      "stdev": 999.5
+    },
+    "ch0_packets": 3008,
+    "ch0_raw": {
+      "min": 500,
+      "max": 3500,
+      "mean": 1968.1,
+      "stdev": 1499.66
+    },
+    "ch1_packets": 3008,
+    "ch1_raw": {
+      "min": 0,
+      "max": 4088,
+      "mean": 2082.1,
+      "stdev": 1165.16
+    },
+    "rate_per_ch_hz": 1002.7,
+    "mismatches": {},
+    "events": {
+      "ch2_rise": 6,
+      "ch2_on": 6,
+      "ch2_off": 5,
+      "ch0_rise": 12,
+      "ch0_on": 12,
+      "ch0_off": 11,
+      "ch1_on": 3,
+      "ch1_off": 3
+    }
+  },
+  {
+    "src": "adc",
+    "cfg": {
+      "on_th": 2400,
+      "off_th": 1600,
+      "rise_th": 64,
+      "debounce": 3
+    },
+    "bytes": 146544,
+    "packets": 9769,
+    "crc_errors": 0,
+    "fail": [],
+    "ch2_packets": 3007,
+    "ch2_raw": {
+      "min": 15,
+      "max": 39,
+      "mean": 25.9,
+      "stdev": 4.83
+    },
+    "ch0_packets": 3007,
+    "ch0_raw": {
+      "min": 7,
+      "max": 120,
+      "mean": 61.8,
+      "stdev": 39.53
+    },
+    "ch1_packets": 3007,
+    "ch1_raw": {
+      "min": 4,
+      "max": 72,
+      "mean": 35.5,
+      "stdev": 15.98
+    },
+    "rate_per_ch_hz": 1002.3,
+    "mismatches": {},
+    "events": {}
+  }
+]

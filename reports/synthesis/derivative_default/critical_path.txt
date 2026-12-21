@@ -1,0 +1,17 @@
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source m_valid_TRELLIS_FF_Q.Q
+Info:    routing  0.50  1.02 Net m_valid (32,3) -> (32,3)
+Info:                          Sink s_ready_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /Users/yusheng/Desktop/pressure_signal_processor/rtl/dsp/derivative.sv:22.35-22.42
+Info:      logic  0.24  1.26 Source s_ready_LUT4_Z.F
+Info:    routing  0.70  1.96 Net s_ready (32,3) -> (32,2)
+Info:                          Sink s_ready_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /Users/yusheng/Desktop/pressure_signal_processor/rtl/dsp/derivative.sv:18.35-18.42
+Info:      logic  0.26  2.22 Source s_ready_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.57  2.79 Net s_ready_L6MUX21_SD_Z (32,2) -> (29,2)
+Info:                          Sink m_data_TRELLIS_FF_Q_9.LSR
+Info:      setup  0.42  3.21 Source m_data_TRELLIS_FF_Q_9.LSR
+Info: 1.44 ns logic, 1.77 ns routing

@@ -1,0 +1,40 @@
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source n[1]_TRELLIS_FF_Q_4.Q
+Info:    routing  1.15  1.67 Net n[1][3] (13,2) -> (15,3)
+Info:                          Sink r_seq_PFUMX_Z_3_C0_LUT4_Z.B
+Info:      logic  0.24  1.91 Source r_seq_PFUMX_Z_3_C0_LUT4_Z.F
+Info:    routing  0.72  2.63 Net r_seq_PFUMX_Z_3_C0[4] (15,3) -> (16,2)
+Info:                          Sink r_seq_PFUMX_Z_3_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  2.89 Source r_seq_PFUMX_Z_3_BLUT_LUT4_Z.OFX
+Info:    routing  1.07  3.96 Net r_seq[3] (16,2) -> (13,2)
+Info:                          Sink n[3]_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.B
+Info:                          Defined in:
+Info:                               /Users/yusheng/Desktop/pressure_signal_processor/rtl/processing/dsp_sequencer.sv:79.31-79.36
+Info:      logic  0.45  4.40 Source n[3]_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  4.40 Net n[3]_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN (13,2) -> (13,2)
+Info:                          Sink n[3]_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /Users/yusheng/Desktop/pressure_signal_processor/rtl/processing/dsp_sequencer.sv:199.32-199.47
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  4.47 Source n[3]_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  4.47 Net n[3]_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT$CCU2_FCI_INT (13,2) -> (13,2)
+Info:                          Sink n[3]_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  4.47 Source n[3]_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  4.47 Net n[3]_TRELLIS_FF_Q_DI_CCU2C_S1_CIN (13,2) -> (14,2)
+Info:                          Sink n[3]_TRELLIS_FF_Q_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /Users/yusheng/Desktop/pressure_signal_processor/rtl/processing/dsp_sequencer.sv:199.32-199.47
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  4.55 Source n[3]_TRELLIS_FF_Q_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  4.55 Net n[3]_TRELLIS_FF_Q_DI_CCU2C_S1$CCU2_FCI_INT (14,2) -> (14,2)
+Info:                          Sink n[3]_TRELLIS_FF_Q_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.40  4.95 Source n[3]_TRELLIS_FF_Q_DI_CCU2C_S1$CCU2_COMB1.F
+Info:    routing  1.01  5.96 Net n[3]_TRELLIS_FF_Q_DI (14,2) -> (17,3)
+Info:                          Sink n[1]_TRELLIS_FF_Q_3.M
+Info:      setup  0.00  5.96 Source n[1]_TRELLIS_FF_Q_3.M
+Info: 2.01 ns logic, 3.95 ns routing

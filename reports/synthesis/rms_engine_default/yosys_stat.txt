@@ -1,0 +1,22 @@
+
+4. Printing statistics.
+
+=== rms_engine ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      614 wires
+     1244 wire bits
+      614 public wires
+     1244 public wire bits
+       10 ports
+       34 port bits
+      778 cells
+       29   CCU2C
+        1   DP16KD
+       27   L6MUX21
+      346   LUT4
+        1   MULT18X18D
+      101   PFUMX
+      273   TRELLIS_FF
+

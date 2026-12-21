@@ -1,0 +1,20 @@
+
+4. Printing statistics.
+
+=== contact_detector ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      275 wires
+      451 wire bits
+      275 public wires
+      451 public wire bits
+       17 ports
+       82 port bits
+      249 cells
+       24   CCU2C
+       24   L6MUX21
+      124   LUT4
+       48   PFUMX
+       29   TRELLIS_FF
+

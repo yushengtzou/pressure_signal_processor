@@ -1,0 +1,17 @@
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source state_TRELLIS_FF_Q.Q
+Info:    routing  0.86  1.38 Net hcnt_TRELLIS_FF_Q_2_DI_LUT4_Z_B[0] (6,2) -> (6,2)
+Info:                          Sink sclk_LUT4_A_C_LUT4_Z.B
+Info:                          Defined in:
+Info:                               /Users/yusheng/Desktop/pressure_signal_processor/rtl/interface/spi_master.sv:37.13-37.18
+Info:      logic  0.24  1.62 Source sclk_LUT4_A_C_LUT4_Z.F
+Info:    routing  1.17  2.79 Net sclk_LUT4_A_C[1] (6,2) -> (4,3)
+Info:                          Sink sclk_TRELLIS_FF_Q_CE_PFUMX_Z_BLUT_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.40  3.19 Source sclk_TRELLIS_FF_Q_CE_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.72  3.91 Net sclk_TRELLIS_FF_Q_CE (4,3) -> (4,2)
+Info:                          Sink sclk_TRELLIS_FF_Q.CE
+Info:      setup  0.00  3.91 Source sclk_TRELLIS_FF_Q.CE
+Info: 1.16 ns logic, 2.75 ns routing
