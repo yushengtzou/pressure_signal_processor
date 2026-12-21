@@ -32,7 +32,7 @@ TOPMOD   = $(shell $(ipm) top $(1))
 TBDIR    = $(shell $(ipm) tbdir $(1))
 ALL_IPS  = $(shell $(PYTHON) -c "import tomllib;print(' '.join(tomllib.load(open('ips.toml','rb'))))")
 
-.PHONY: help ips lint lint-all sim test models synth synth-only fir-sweep bit pnr prog flash clean
+.PHONY: help ips lint lint-all sim test models synth synth-only fir-sweep report bit pnr prog flash clean
 
 help:
 	@echo "make ips                         list IPs, tier, status (ips.toml)"
@@ -44,6 +44,7 @@ help:
 	@echo "make synth IP=<ip> PARAMS=\"A=1 B=2\" TAG=x FREQ=25   OOC synth+P&R -> reports/"
 	@echo "make synth-only IP=<ip> ...      Yosys only (no nextpnr)"
 	@echo "make fir-sweep                   FIR PARALLEL = 1/4/8/32 PPA sweep"
+	@echo "make report IP=<ip>              PDF report -> reports/<ip>/ (fir_filter, biquad_iir)"
 	@echo "make bit                         full chip bitstream ($(TOP_IP))"
 	@echo "make prog                        load bitstream to ULX3S SRAM"
 	@echo "make flash                       write bitstream to ULX3S SPI flash"
@@ -77,6 +78,25 @@ synth-only:
 fir-sweep:
 	@for p in 1 4 8 32; do $(MAKE) -s synth IP=fir_filter PARAMS="PARALLEL=$$p" TAG=par$$p; done
 
+# ---------------------------------------------------------------- reports (scripts/report/<ip>.py)
+# Plotting/PDF libraries live in their own venv so they cannot clash with the simulation environment.
+# If scripts/report/<ip>_rtl.py exists, its RTL experiments run first with the simulation Python.
+REPORT_VENV := $(BUILD)/report-venv
+REPORT_PY   := $(REPORT_VENV)/bin/python
+
+$(REPORT_PY): scripts/report/requirements.txt
+	@if command -v uv >/dev/null 2>&1; then \
+		uv venv -q --allow-existing $(REPORT_VENV) && uv pip install -q -p $(REPORT_PY) -r $<; \
+	else \
+		python3 -m venv $(REPORT_VENV) && $(REPORT_PY) -m pip install -q -r $<; \
+	fi
+	@touch $@
+
+report: $(REPORT_PY)
+	@test -f scripts/report/$(IP).py || { echo "no report generator scripts/report/$(IP).py"; exit 1; }
+	@if [ -f scripts/report/$(IP)_rtl.py ]; then $(PYTHON) scripts/report/$(IP)_rtl.py; fi
+	$(REPORT_PY) scripts/report/$(IP).py
+
 # ---------------------------------------------------------------- full chip
 $(CHIP):
 	mkdir -p $@
@@ -90,6 +110,7 @@ $(CHIP)/top.config: $(CHIP)/top.json $(LPF)
 
 $(CHIP)/top.bit: $(CHIP)/top.config
 	$(ECPPACK) --compress $< $@
+
 
 pnr: $(CHIP)/top.config
 bit: $(CHIP)/top.bit
