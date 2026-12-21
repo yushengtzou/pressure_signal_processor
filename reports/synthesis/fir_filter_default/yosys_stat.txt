@@ -1,0 +1,22 @@
+
+4. Printing statistics.
+
+=== fir_filter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      456 wires
+      930 wire bits
+      456 public wires
+      930 public wire bits
+       10 ports
+       34 port bits
+      544 cells
+       39   CCU2C
+        1   DP16KD
+       10   L6MUX21
+      242   LUT4
+        1   MULT18X18D
+       43   PFUMX
+      208   TRELLIS_FF
+

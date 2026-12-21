@@ -26,7 +26,7 @@ tier = 1
 order = 3
 top = "fir_filter"
 sources = ["rtl/dsp/fir_filter.sv"]
-status = "stub"
+status = "rtl"
 acceptance = "Bit-exact vs Python golden model for PARALLEL = 1 / 4 / 8 / 32"
 
 [biquad_iir]

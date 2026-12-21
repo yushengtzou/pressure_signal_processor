@@ -1,0 +1,17 @@
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  5.83  5.83 Source dline.0.0.DOB7
+Info:    routing  1.64  7.47 Net dline.0.0_DOB7[2] (22,25) -> (23,14)
+Info:                          Sink mult_MULT18X18D_P9_B7_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  7.71 Source mult_MULT18X18D_P9_B7_LUT4_Z.F
+Info:    routing  1.07  8.78 Net mult_MULT18X18D_P9_B7 (23,14) -> (23,13)
+Info:                          Sink mult_MULT18X18D_P9.B7
+Info:      logic  3.93  12.70 Source mult_MULT18X18D_P9.P2
+Info:    routing  1.15  13.86 Net mult[2] (23,13) -> (23,14)
+Info:                          Sink prod_s2_TRELLIS_FF_Q_2.M
+Info:                          Defined in:
+Info:                               /Users/yusheng/Desktop/pressure_signal_processor/rtl/dsp/fir_filter.sv:156.38-156.42
+Info:      setup  0.00  13.86 Source prod_s2_TRELLIS_FF_Q_2.M
+Info: 9.99 ns logic, 3.87 ns routing
