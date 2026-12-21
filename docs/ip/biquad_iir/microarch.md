@@ -1,61 +1,123 @@
-# biquad_iir — Microarchitecture
+# biquad_iir 微架構
 
-> 自己畫、自己寫。AI 可以 review，但不替你決定（CLAUDE.md §1）。
+PSP-IIR-01 · v1.2 · 2026-12-21 · 對應同目錄 spec.md
 
-## Block Diagram
+## 1. 架構決策
 
-Each Biquad stage implements a second order filter using the difference equation:
+單一 25 MHz 時脈域，三通道分時共用一個 signed 18×18 乘法器及一個 44-bit 加減器。單筆在途，DF2T 的兩個狀態以六個 37-bit 暫存器保存。無係數 RAM、無跨通道回授。此版固定 30 Hz、B1=1024，係數符號與 spec.md §3 一致。
 
+### Alternatives Considered
+
+| 方案 | 三通道持久資料 | 單乘法器下的取捨 |
+|---|---:|---|
+| DF1，12-bit X、12-bit 裁切輸出歷史 | 144 bits | 歷史值小、單一累加器，回授會帶入整數捨入和輸出裁切，與本規格數值契約不同 |
+| DF1，12-bit X、21-bit Y 歷史 | 198 bits | 兩筆 X 與兩筆 Y 各自移位，可保留回授精度，單一長累加和，適合作為面積比較基準 |
+| DF2T，37-bit D1、D2 | 222 bits | 多 24 bits，先由當前 X 和 D1 得到 Y，再更新兩個完整精度狀態，每筆僅索引並替換一對狀態 |
+| DF2T，Q13.4 回授 | 198 bits | Y 為 signed 17 bit，可直接作 18×18 運算元，狀態 Q13.20。每個 A 項省一次部分積。V4 內部偏差達 0.9375 LSB，輸出偏差達 1 LSB，未通過 |
+| 並行 DF2T | 同上 | 允許多個乘積重疊，但超過本版單 DSP 預算，且無法縮短取樣域 t50 |
+
+選 DF2T 的具體原因是將當前輸出與更新工作分開。第一個前向乘積就能算出 Y，後續不必讀取兩組歷史 X、Y，且 B0=B2 使同一筆乘積可跨狀態重用。兩個狀態保留完整乘積的小數，回授迴路只在 Y 生成時捨入一次。這些特性方便逐樣本檢查狀態及原子提交。代價是寬狀態、乘積暫存與 Y 前後的資料相依。本版不以平行 pipeline 或已證實的面積優勢作理由。
+
+等精度 DF1 也能做到一次回授捨入。若歷史 Y、捨入規則及初態相同且乘加無截斷，展開本版 D1、D2 即可得到等價 DF1。若優先考量 FF 或控制簡單度，應以相同向量及 P&R 比較這個版本，不能僅按暫存器個數推論面積。
+
+## 2. 資料路徑
+
+| 暫存或訊號 | 表示 | 用途 |
+|---|---|---|
+| ch、X | 2-bit unsigned、12-bit signed | 接受時鎖存。X 以 13-bit signed 減法求值後無損縮回 |
+| B0、B1、B2、A1、A2 | signed 18，F=16 | 513、1024、513、−113687、50201 |
+| P、Q | signed 44，F=24 | P=(513×X)×256，Q=(1024×X)×256。Q 以 X 左移 18 位實現 |
+| D1[ch]、D2[ch] | signed 37，F=24 | 各 3 個，鎖定 ch 後讀取，提交前保持 |
+| U、T、N1、N2 | signed 44，F=24 | 中間和與下一狀態，T 可重用 |
+| Y | signed 21，F=8 | R(U,16)，保留超過 ADC 上下限的暫態 |
+| out、out_ch | 12、2 位無號 | 只保存已提交的輸出，受背壓保護 |
+
+所有左移先做 44-bit 符號延伸。乘法器的 36-bit 結果先符號延伸再移位。21-bit Y 不得直接截至 18 bit。拆為 H = Y >>> 8（signed 13）及 L = Y[7:0]（unsigned 8），滿足 Y = 256H + L，包括負數。H 符號延伸，L 零延伸至 signed 18。每項 A×Y 用兩次 DSP 運算，不捨入部分積。例 Y=−1 對應 H=−1、L=255。
+
+## 3. 逐拍排程
+
+C0 為輸入握手上升緣。每列指該上升緣完成的動作。單拍 DSP 乘積暫存，下一拍才可取用。所有加減共用寬加法器，單獨的窄輸出偏移與裁切使用比較及位元翻轉。乘法合計 5 次，包含四次拆分回授乘法。
+
+| 邊緣 | DSP 寫入乘積暫存 M | 取舊 M 或其他索引資料 |
+|---|---|---|
+| C0 | — | 鎖存 X、ch，關閉 s_ready |
+| C1 | B0×X | 選出該通道 D1、D2 |
+| C2 | — | P ← M×256，U ← M×256 + D1 |
+| C3 | — | Y ← (U+32768) >>> 16 |
+| C4 | A1×H | T ← Q + D2 |
+| C5 | A1×L | T ← T − M×256 |
+| C6 | A2×H | N1 ← T − M |
+| C7 | A2×L | T ← P − M×256 |
+| C8 | — | N2 ← T − M |
+| C9 | — | Z ← (Y+128) >>> 8，保留 signed 14 位 |
+| C10 | — | 同步提交 N1、N2，鎖存 ch 與輸出，拉高 m_valid |
+| C11 起 | — | 首次輸出握手後清 m_valid，回到 IDLE，最快 C12 再收 |
+
+Z < −2048 輸出 0，Z > 2047 輸出 4095，其餘翻轉 Z 低 12 位的符號位，相當於加 2048。C10 到輸出握手期間，輸出與狀態均保持，無第二次提交。重置優先，清空在途資料與全部狀態。IDLE 時 s_ready = !rst，其他狀態為 0。s_ch 不參與 s_ready：依 spec.md §4，s_ch = 3 由系統保證不出現，只在模擬中斷言。來源不得等待 ready 才提供 valid。
+
+無停頓時每 12 clocks 可接受一筆，三筆需 36 clocks，低於每毫秒 25,000 clocks。這是排程估算，非 FPGA 時序結果。驗證時同時記錄首次 valid 與實際握手邊緣。
+
+## 4. 位寬證明與縮減判準
+
+依 spec.md R5–R7 先驗收無溢位、內部誤差 ≤ 0.25 LSB、外部誤差 ≤ 1 LSB 及固定碼收斂。只要改變小數位、截斷點、係數或狀態結構，就須重算上界並重跑全部測試。以下數值僅適用於正式係數。
+
+對零初始狀態，令 a1=−113687/65536，a2=50201/65536，r=√a2，θ=acos(−a1/(2r))。分母倒數的脈衝響應 g[n]=rⁿ sin((n+1)θ)/sin θ，因此絕對和 G ≤ 1/((1−r)|sin θ|) < 60。將唯一回授捨入視為每筆絕對值 ≤ 1/512 ADC LSB 的加性誤差。以下界限採實數 ADC 單位。
+
+- 對任意合法歷史，|Y/256| ≤ 60 × (2048 × 2050/65536 + 1/512) < 3844，Q13.8 有足夠範圍。相對同係數未取整模型偏差 ≤ 60/512 < 0.118。末端取整再增加至多 0.5，裁切不放大差值。
+- |P| ≤ 16.032，|Q| ≤ 32。|D2| ≤ 16.032 + 0.767 × 3844 < 2965。由 U = P + D1 及 Y 的取整誤差，|D1| < 3844 + 1/512 + 16.032 < 3861。此處 P、Q、D1、D2 已除以 2²⁴。兩狀態皆小於 Q13.24 的 4096 邊界。
+- 即使以完整 Q13.8 範圍評估部分積，|H| ≤ 4096、L/256 < 1，單個係數絕對值 < 2，中間和上界 4096 + 32 + 2 × 4097 < 12323。44-bit、F=24 可表示至接近 524288，含捨入偏置仍充足。先在無限精度遞迴建立上界，再按每次寫回歸納，毋須假設硬體會自動飽和。
+- 驗證須斷言 D1、D2 高位均為符號延伸、Y 縮回無損、未選通道穩定、每次接受至多提交一次。輸出安靜不等於內部狀態完全靜止，須記錄固定段 Y 最小值與最大值。
+
+### 4.1 由狀態轉移函數推導最壞暫態
+
+以 x[n] 為中心化輸入，e[n] 為 Y 的捨入誤差，D1[n]、D2[n] 表示處理 x[n] 前讀出的狀態，均換成 ADC 單位。令 A=1+a1 z⁻¹+a2 z⁻²、B=b0+b1 z⁻¹+b2 z⁻²、H=B/A、G=1/A，則 y=Hx+Ge。代入 d1=y−b0 x−e 及 d2[n+1]=b2 x[n]−a2 y[n] 即得下表。狀態索引差一拍會使最壞序列對齊錯誤。
+
+| 目標 | 輸入轉移 T | 捨入轉移 E | ‖T‖₁ 上界 | ‖E‖₁ 上界 | 2048‖T‖₁+‖E‖₁/512 上界 | 正、反極性對齊結果 |
+|---|---|---|---:|---:|---:|---|
+| y | H | G | 1.091685 | 34.925934 | 2235.839 | +2234.723 / −2235.711 |
+| d1 | H−b0 | G−1 | 1.083858 | 33.925934 | 2219.806 | +2218.697 / −2219.678 |
+| d2 | z⁻¹(b2−a2 H) | −a2 z⁻¹G | 0.832074 | 26.753491 | 1704.139 | +1704.038 / −1703.280 |
+
+各欄獨立向上取整，程式以有理數計算。對上述任一脈衝響應 t，先累計 k=0…191 的絕對值。尾段從 N=192 重新編號後的轉移為 (t[N]−a2 t[N−1] z⁻¹)/A，故尾和不超過 60(|t[N]|+|a2 t[N−1]|)。以 r<0.87522、sin θ>0.13360 證得 ‖G‖₁<60。有限測試不取代理論尾界。
+
+令 x[191−k] 在 ±t[k] ≥ 0 時選 2047，否則選 −2048。兩極性分開重置，讀取 y[191] 和處理第 190 號輸入後寫入的狀態。測試只對齊輸入項，不假定可獨立控制捨入誤差。
+
+### 4.2 為什麼是 37 與 44 位
+
+d1 有實際超過 2048 的序列，故共用狀態格式需含符號 13 個整數位。d2 可單獨少一位，本版統一寬度。係數 F16 乘回授 F8 得 F24，所以 13+24=37。前述保守中間峰值 12323 需 signed 15 個整數位，加 24 位小數共 39 位即足夠。44 位是設計選擇，額外保留 5 位餘裕，並非數學最小值。每次寫回只移除冗餘符號位。
+
+驗證負數邊界例：Y=−129 拆成 (−1,127)，Y=−128 拆成 (−1,128)。H 的 13 位符號延伸至 18 位，L 前置十個 0 後視為 signed 18。若將 0x80 符號延伸會使乘積誤差為 −256A。向左移 8 位前先把有號乘積擴至 44 位。
+
+## 5. 整合與重現
+
+先以 spec.md §7 獨立建立模型、固定測試向量，再實作 RTL。對照 V4/V6 時僅變更 B1，禁止對對照組重新設計其他係數。報告須註明本節排程與解析界、整數模型測試、RTL 實測及上板量測各自來源。依專案 README，RTL 就緒才切換 ips.toml 狀態，執行下列命令。
+
+```bash
+make lint IP=biquad_iir
+make sim IP=biquad_iir WAVES=1
+make synth IP=biquad_iir
 ```
-   y[n] = b0 * x[n] + d1
-   d1 = b1 * x[n] + a1 * y[n] + d2
-   d2 = b2 * x[n] + a2 * y[n]
+
+## 6. 設計前數值交叉檢查
+
+2026-12-21 以 scripts/verify_biquad.py 呼叫 models/psp_models/biquad.py 的 64-bit 向量遞迴重跑 spec.md §6 定點契約，直接計算完整乘積，不經 DSP 拆分。固定段前置為 512 筆 0、512 筆 4095、從 0 起交替 512 筆或 511 筆 2048 後接一筆 4095。每組重置，每個固定碼各接 1280 筆，統計末 1024 筆。共 16,384 組單通道歷史，每版 16,777,216 個觀察點。此處驗證數值可行性，另用 12,000 筆交錯輸入檢查模型通道隔離，未涵蓋握手、RTL 或實體硬體。
+
+| B1 | 最大內部穩態偏差（ADC LSB） | 最大輸出偏差（ADC LSB） | 輸出不等於固定碼的觀察點 |
+|---|---:|---:|---:|
+| 1025 | 1.05078125 | 1 | 8,075,264 |
+| 1024 | 0.05859375 | 0 | 0 |
+
+正式版 R2 雙向均在 n=8 首次越過門檻，上升 n=7→8 為 2031→2196，下降為 2065→1900。線性頻率響應用二分法求得截止約 29.999 Hz，20 Hz 增益 −0.7782 dB，60 Hz 增益 −12.4518 dB。未修正版在軟體模型中直接使用 1025×X，不能沿用正式版 Q 的單一移位捷徑。
+
+## 7. 報告資料來源
+
+在 repo 根目錄執行下列指令，需要 Python 3.10+、NumPy。不可啟用 -O。參考執行環境為 Python 3.12.16。整數與有理數測試不依賴 SciPy。
+
+```bash
+python3 scripts/verify_biquad.py
 ```
 
-where d1 and d2 represent the two state values.
-
-A Biquad filter using a transposed Direct Form II structure is shown below.
-
-![alt text](IIR_filter_block_diagram_transposed.png)
-
-
-## Datapath
-TODO(engineer): 每個 register / multiplier / adder 的寬度與功能。
-
-
-| Feature | Direct Form I (DF1) | Direct Form II (DF2) | Transposed DF2 (DF2t) |
-|---|---|---|---|
-| Delay Registers | 4 registers | 2 registers | 2 registers |
-| Multiplier Count | 5 multipliers | 5 multipliers | 5 multipliers |
-| Quantization Risk | Low (single accumulator) | High (prone to internal overflow) | Medium |
-| Pipelining Ease | Harder | Harder | Easiest (delays split the adders) |
-| Best Application | Fixed-point DSP / Audio | Memory-constrained systems | Floating-point DSP / FPGAs |
-
-One note: register and multiplier counts here assume a second-order (biquad) section. For an Nth-order IIR, DF1 needs 2N delays and DF2/DF2t need N, with 2N+1 multipliers in all three forms.
-
-
-
-
-
-## Control (FSM)
-TODO(engineer): states、transitions、每個 state 的輸出。
-
-## Pipeline
-| Stage | 做什麼 | Register 寬度 |
-|-------|--------|---------------|
-| 0 | | |
-
-## Alternatives Considered
-| Option | Pros | Cons | 決定 |
-|--------|------|------|------|
-| A | | | |
-| B | | | |
-
-## Expected Resources (synthesis 前先預測，之後跟 report 比對)
-| Resource | 預測 | 實際 | 差異原因 |
-|----------|------|------|----------|
-| LUT4 | | | |
-| TRELLIS_FF | | | |
-| MULT18X18D | | | |
-| DP16KD | | | |
-| Fmax | | | |
+- models/psp_models/biquad.py 提供 biquad_float(samples)、biquad_bitexact(samples) 與 Biquad.step(ch, adc)。前者輸出未裁切的浮點 ADC 值。step 回傳的 d1、d2 是寫回值。reset 清三路狀態。
+- reports/biquad_iir/summary.json 的 bounds、split_cases、r2、dc、frequency 對應上文。sha256 欄保留模型、腳本與 CSV 的內容指紋。
+- reports/biquad_iir/dc.csv 每列對應 B1、回授小數位、前置刺激編號和 C。編號 0 至 3 依 §6 順序。y 與 out 欄依次為內部值與輸出相對 C 的有號平均、最大絕對偏差及峰對峰值，單位均為 ADC LSB。正式版兩者最大峰對峰值均為 0。Q13.4 對照的輸出峰對峰值也是 0，卻落在錯誤的固定碼，故仍判失敗。
+- spec.md §1 引用的候選設計比較見 PSP-IIR-01 v01 表 2.2.1、3.1.1。原報告的理論設計與本次修正後係數分開列示。重新產生報告時保留 repo commit 與 summary.json，未執行的 RTL、P&R 和實機測試不得填為通過。
