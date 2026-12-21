@@ -1,0 +1,27 @@
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source step_TRELLIS_FF_Q_3.Q
+Info:    routing  0.96  1.48 Net step[3] (10,3) -> (14,3)
+Info:                          Sink mul_p_MULT18X18D_P9_A3_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  1.72 Source mul_p_MULT18X18D_P9_A3_LUT4_Z.F
+Info:    routing  0.51  2.23 Net mul_p_MULT18X18D_P9_A3[1] (14,3) -> (14,4)
+Info:                          Sink mul_p_MULT18X18D_P9_B2_LUT4_Z_D_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  2.46 Source mul_p_MULT18X18D_P9_B2_LUT4_Z_D_LUT4_Z.F
+Info:    routing  0.61  3.08 Net mul_p_MULT18X18D_P9_B2_LUT4_Z_D[2] (14,4) -> (14,4)
+Info:                          Sink mul_p_MULT18X18D_P9_B2_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /Users/yusheng/opt/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  3.32 Source mul_p_MULT18X18D_P9_B2_LUT4_Z.F
+Info:    routing  1.81  5.13 Net mul_p_MULT18X18D_P9_B2 (14,4) -> (17,13)
+Info:                          Sink mul_p_MULT18X18D_P9.B2
+Info:      logic  3.93  9.06 Source mul_p_MULT18X18D_P9.P32
+Info:    routing  1.73  10.79 Net mul_p[32] (17,13) -> (17,3)
+Info:                          Sink m_sh8_TRELLIS_FF_Q_4.M
+Info:                          Defined in:
+Info:                               /Users/yusheng/Desktop/pressure_signal_processor/rtl/dsp/biquad_iir.sv:126.25-126.30
+Info:      setup  0.00  10.79 Source m_sh8_TRELLIS_FF_Q_4.M
+Info: 5.16 ns logic, 5.63 ns routing

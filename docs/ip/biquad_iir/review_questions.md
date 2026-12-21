@@ -3,6 +3,11 @@
 接受 AI 協助的 RTL 之前，每一題都要能不看 code 回答（CLAUDE.md §5）。
 答案寫在這裡，之後 reconstruction 時用來對照。
 
+> **狀態註記（2026-12-21）**：RTL 先於本複習完成。工程師決定先寫 RTL、之後補考
+> （放寬 CLAUDE.md §5 的順序）。spec / microarch / golden model 由另一個 AI 工具（Codex）產生，
+> RTL 由 Claude 依 spec v1.2 撰寫。在下表全部填寫並確認之前，biquad_iir 不得升為 `verified`，
+> 也不得進行 reconstruction。
+
 | # | Question | My answer | 確認方式（sim / synth / 推導） |
 |---|----------|-----------|-------------------------------|
 | 1 | reset 後每個 output 的值是什麼？為什麼？ | | |

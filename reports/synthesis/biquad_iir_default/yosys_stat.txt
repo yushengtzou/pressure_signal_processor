@@ -1,0 +1,21 @@
+
+4. Printing statistics.
+
+=== biquad_iir ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      524 wires
+     1482 wire bits
+      524 public wires
+     1482 public wire bits
+       10 ports
+       34 port bits
+      954 cells
+       25   CCU2C
+        1   L6MUX21
+      410   LUT4
+        1   MULT18X18D
+       84   PFUMX
+      433   TRELLIS_FF
+

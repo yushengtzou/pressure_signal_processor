@@ -35,7 +35,7 @@ tier = 1
 order = 3
 top = "biquad_iir"
 sources = ["rtl/dsp/biquad_iir.sv"]
-status = "stub"
+status = "rtl"
 acceptance = "Bit-exact vs golden model; stable for step / impulse / full-scale inputs"
 
 [rms_engine]
