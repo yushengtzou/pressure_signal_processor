@@ -10,7 +10,9 @@
 
 module fir_filter #(
     parameter int    N_TAPS    = 53,
+    /* verilator lint_off UNUSEDPARAM */  // 目前只實作 PARALLEL = 1（循序 MAC）；4/8/N_TAPS 尚未實作
     parameter int    PARALLEL  = 1,     // multipliers: 1 = sequential MAC, 4/8 = folded, N_TAPS = fully parallel
+    /* verilator lint_on UNUSEDPARAM */
     parameter int    DATA_W    = 13,    // input  Q?.?  TODO(engineer)
     parameter int    COEF_W    = 18,    // coeff  Q1.17? (MULT18X18D is 18x18 signed)
     parameter int    ACC_W     = 31,    // TODO(engineer): derive: DATA_W + COEF_W + ceil(log2(N_TAPS)) — is 40 enough / too much?
@@ -40,6 +42,7 @@ module fir_filter #(
     localparam int K_W      = 6;          // tap 計數器寬度
     localparam int FRAC     = 17;          // Q1.17 的小數位數
     localparam int OUT_MAX  = 4095;          // 飽和上限
+    localparam logic signed [ACC_W-1:0] OUT_MAX_ACC = ACC_W'(OUT_MAX);   // 同上，和 rounded 同寬同號，供比較用
 
     // ---- FSM ------------------------------------------------------------
     typedef enum logic [2:0] { IDLE, WRITE, MAC, DRAIN, OUT } state_t;   // 五個狀態的名字
@@ -194,7 +197,7 @@ module fir_filter #(
     always_ff @(posedge clk) begin
         if (last_s3) begin                       // 哪個旗標代表 acc 已經加完？
             if (rounded < 0)                 m_data <= '0;
-            else if (rounded > OUT_MAX)      m_data <= OUT_W'(OUT_MAX);
+            else if (rounded > OUT_MAX_ACC)      m_data <= OUT_W'(OUT_MAX);
             else                             m_data <= rounded[OUT_W-1:0];
             m_ch <= ch_q;                     // 這筆屬於哪個通道？
         end

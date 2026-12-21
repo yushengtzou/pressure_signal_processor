@@ -32,6 +32,9 @@ module uart_tx #(
     localparam int FRAME_BITS = 10;   // 1 start + 8 data + 1 stop
     logic [$clog2(CLKS_PER_BIT)-1:0] baud_cnt;
     logic [$clog2(FRAME_BITS)-1:0]   bit_cnt;
+    // 比較用的常數宣告成和計數器同寬，避免和 32-bit int 比較（Verilator WIDTHEXPAND）
+    localparam logic [$clog2(CLKS_PER_BIT)-1:0] BAUD_LAST = ($clog2(CLKS_PER_BIT))'(CLKS_PER_BIT - 1);   // 216
+    localparam logic [$clog2(FRAME_BITS)-1:0]   BIT_LAST  = ($clog2(FRAME_BITS))'(FRAME_BITS - 1);     // 9
 
     // 2 狀態 FSM + 10-bit shift register，見 microarch.md
     always_ff @(posedge clk) begin
@@ -42,7 +45,7 @@ module uart_tx #(
     //  - Baud tick generator
     logic load;
     assign load     = s_valid && s_ready;              // 交接發生
-    assign bit_done = (state == BUSY) && (baud_cnt == CLKS_PER_BIT - 1);
+    assign bit_done = (state == BUSY) && (baud_cnt == BAUD_LAST);
 
     always_ff @(posedge clk) begin
         if (rst)                 baud_cnt <= '0;
@@ -54,7 +57,7 @@ module uart_tx #(
     end
 
     //  - Bit count generator
-    assign last_bit = (bit_cnt == FRAME_BITS - 1);
+    assign last_bit = (bit_cnt == BIT_LAST);
 
     always_ff @(posedge clk) begin
         if (rst)            bit_cnt <= '0;
