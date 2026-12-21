@@ -1,0 +1,4 @@
+# Live demo only (make demo). Installed into build/demo-venv, separate from the sim environment.
+numpy>=2.0
+matplotlib>=3.9
+pyserial>=3.5

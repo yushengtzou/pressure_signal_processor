@@ -72,7 +72,7 @@ def stream(ser: serial.Serial, log_path: str | None, plot: bool, n_ch: int, hist
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--port")
-    ap.add_argument("--baud", type=int, default=115200)
+    ap.add_argument("--baud", type=int, default=1_000_000)   # docs/protocol.md
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--raw", action="store_true")
     ap.add_argument("--plot", action="store_true")

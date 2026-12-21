@@ -32,7 +32,7 @@ TOPMOD   = $(shell $(ipm) top $(1))
 TBDIR    = $(shell $(ipm) tbdir $(1))
 ALL_IPS  = $(shell $(PYTHON) -c "import tomllib;print(' '.join(tomllib.load(open('ips.toml','rb'))))")
 
-.PHONY: help ips lint lint-all sim test models synth synth-only fir-sweep report bit pnr prog flash clean
+.PHONY: help ips lint lint-all sim test models synth synth-only fir-sweep report bit pnr prog flash clean demo hw-test
 
 help:
 	@echo "make ips                         list IPs, tier, status (ips.toml)"
@@ -45,6 +45,8 @@ help:
 	@echo "make synth-only IP=<ip> ...      Yosys only (no nextpnr)"
 	@echo "make fir-sweep                   FIR PARALLEL = 1/4/8/32 PPA sweep"
 	@echo "make report IP=<ip>              PDF report -> reports/<ip>/ (fir_filter, biquad_iir)"
+	@echo "make demo PORT=/dev/cu.usbserial-XXXX   live plot + keyboard control of the board"
+	@echo "make hw-test PORT=/dev/cu.usbserial-XXXX on-board bit-exact check (scripts/hw_test.py)"
 	@echo "make bit                         full chip bitstream ($(TOP_IP))"
 	@echo "make prog                        load bitstream to ULX3S SRAM"
 	@echo "make flash                       write bitstream to ULX3S SPI flash"
@@ -96,6 +98,25 @@ report: $(REPORT_PY)
 	@test -f scripts/report/$(IP).py || { echo "no report generator scripts/report/$(IP).py"; exit 1; }
 	@if [ -f scripts/report/$(IP)_rtl.py ]; then $(PYTHON) scripts/report/$(IP)_rtl.py; fi
 	$(REPORT_PY) scripts/report/$(IP).py
+
+# ---------------------------------------------------------------- board demo / test
+DEMO_VENV := $(BUILD)/demo-venv
+DEMO_PY   := $(DEMO_VENV)/bin/python
+PORT      ?= $(firstword $(wildcard /dev/cu.usbserial-*))
+
+$(DEMO_PY): scripts/demo_requirements.txt
+	@if command -v uv >/dev/null 2>&1; then \
+		uv venv -q --allow-existing $(DEMO_VENV) && uv pip install -q -p $(DEMO_PY) -r $<; \
+	else \
+		python3 -m venv $(DEMO_VENV) && $(DEMO_PY) -m pip install -q -r $<; \
+	fi
+	@touch $@
+
+demo: $(DEMO_PY)
+	$(DEMO_PY) scripts/demo.py --port $(PORT)
+
+hw-test: $(DEMO_PY)
+	$(DEMO_PY) scripts/hw_test.py --port $(PORT)
 
 # ---------------------------------------------------------------- full chip
 $(CHIP):
