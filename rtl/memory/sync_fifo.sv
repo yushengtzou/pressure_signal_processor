@@ -44,7 +44,7 @@ module sync_fifo #(
     assign push  = s_valid && s_ready;
     assign pop   = m_valid && m_ready;
     assign empty = (wr_ptr == rd_ptr);
-    assign full  = (wr_ptr[3] != rd_ptr[3]) && (wr_ptr[2:0] == rd_ptr[2:0]);
+    assign full  = (wr_ptr[ADDR_W] != rd_ptr[ADDR_W]) && (wr_ptr[ADDR_W-1:0] == rd_ptr[ADDR_W-1:0]);
 
     // ---- 寫指標 ----
     always_ff @(posedge clk) begin
@@ -60,7 +60,7 @@ module sync_fifo #(
     // ---- 輸出（Datapath 第 3、4 項）----
     assign s_ready = !full && !rst;
     assign m_valid = !empty;
-    assign m_data  = mem[rd_ptr[2:0]];
+    assign m_data  = mem[rd_ptr[ADDR_W-1:0]];
 
 endmodule
 

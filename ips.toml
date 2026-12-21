@@ -44,7 +44,7 @@ tier = 1
 order = 4
 top = "rms_engine"
 sources = ["rtl/dsp/rms_engine.sv"]
-status = "stub"
+status = "rtl"
 acceptance = "Fixed-point error within spec bound vs float reference"
 
 [derivative]
@@ -53,7 +53,7 @@ tier = 1
 order = 5
 top = "derivative"
 sources = ["rtl/dsp/derivative.sv"]
-status = "stub"
+status = "rtl"
 acceptance = "Correct at boundaries: first sample after reset, full-scale steps, saturation"
 
 [contact_detector]
@@ -62,7 +62,7 @@ tier = 1
 order = 6
 top = "contact_detector"
 sources = ["rtl/processing/contact_detector.sv"]
-status = "stub"
+status = "rtl"
 acceptance = "CONTACT_ON / CONTACT_OFF events match golden model on recorded & synthetic traces"
 
 [spi_master]
@@ -71,7 +71,7 @@ tier = 2
 order = 7
 top = "spi_master"
 sources = ["rtl/interface/spi_master.sv"]
-status = "stub"
+status = "rtl"
 acceptance = "Communicates with MAX11125 behavioral model (tb/bfm/max11125_model.py)"
 
 [sensor_acquisition]
@@ -80,7 +80,7 @@ tier = 1
 order = 8
 top = "sensor_acquisition"
 sources = ["rtl/processing/sensor_acquisition.sv"]
-status = "stub"
+status = "rtl"
 acceptance = "Round-robin multi-channel samples tagged with correct channel id, no drops"
 
 [uart_rx]
@@ -89,7 +89,7 @@ tier = 2
 order = 10
 top = "uart_rx"
 sources = ["rtl/interface/uart_rx.sv"]
-status = "stub"
+status = "rtl"
 acceptance = "Receives bytes with ±2% baud error; framing error detected"
 
 [packet_formatter]
@@ -98,7 +98,7 @@ tier = 2
 order = 10
 top = "packet_formatter"
 sources = ["rtl/interface/packet_formatter.sv"]
-status = "stub"
+status = "rtl"
 acceptance = "Packets decode correctly in host/python_monitor/packet.py"
 
 # Full chip. Synthesized with `make bit`, not `make synth`.
@@ -107,11 +107,40 @@ category = "top"
 tier = 0
 order = 9
 top = "top_ulx3s"
-sources = ["rtl/common/por.sv", 
+sources = ["rtl/common/por.sv",
         "rtl/common/sync_2ff.sv",
         "rtl/top/top_ulx3s.sv",
         "rtl/interface/uart_tx.sv",
+        "rtl/interface/uart_rx.sv",
+        "rtl/interface/cmd_decoder.sv",
+        "rtl/interface/spi_master.sv",
+        "rtl/interface/packet_formatter.sv",
         "rtl/memory/sync_fifo.sv",
+        "rtl/processing/sensor_acquisition.sv",
+        "rtl/processing/dsp_sequencer.sv",
+        "rtl/processing/contact_detector.sv",
+        "rtl/dsp/biquad_iir.sv",
+        "rtl/dsp/fir_filter.sv",
+        "rtl/dsp/rms_engine.sv",
+        "rtl/dsp/derivative.sv",
     ]
 status = "rtl"
-acceptance = "Whole pipeline runs on ULX3S; Phase-0: LED heartbeat proves the toolchain"
+acceptance = "Whole pipeline runs on ULX3S; on-board packets match the golden models (scripts/hw_test.py)"
+
+[dsp_sequencer]
+category = "processing"
+tier = 2
+order = 9
+top = "dsp_sequencer"
+sources = ["rtl/processing/dsp_sequencer.sv"]
+status = "rtl"
+acceptance = "Every record's IIR/FIR/RMS/dP/dt/event fields equal the golden models fed with the record's RAW"
+
+[cmd_decoder]
+category = "interface"
+tier = 2
+order = 10
+top = "cmd_decoder"
+sources = ["rtl/interface/cmd_decoder.sv"]
+status = "rtl"
+acceptance = "Valid 5-byte commands write registers; bad CHK / framing errors are dropped"
